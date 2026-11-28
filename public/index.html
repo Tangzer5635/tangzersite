@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangzer — développeur Java &amp; web</title>
+<meta name="description" content="Tangzer, développeur Java / Spring Boot et React. Applications auto-hébergées, API REST, temps réel.">
+<meta name="theme-color" content="#0f1513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235fc0a2'/%3E%3Ctext x='16' y='22.5' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%230f1513'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --fond: #0f1513;
+    --fond-2: #151d1a;
+    --carte: #18211e;
+    --filet: #26332e;
+    --encre: #e8efec;
+    --encre-douce: #93a39c;
+    --accent: #5fc0a2;
+    --accent-2: #e0b660;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --fond: #f6f8f7; --fond-2: #eef2f0; --carte: #ffffff; --filet: #dbe3df;
+      --encre: #14201b; --encre-douce: #5b6b64; --accent: #0e7a5f; --accent-2: #a06d00;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- en-tete ---- */
+  header.barre {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .logo {
+    font: 700 18px var(--mono); letter-spacing: -0.02em; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .logo i {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--accent);
+    color: var(--fond); display: grid; place-items: center; font-style: normal; font-size: 15px;
+  }
+  nav a {
+    color: var(--encre-douce); text-decoration: none; margin-left: 22px; font-size: 15px;
+  }
+  nav a:hover { color: var(--encre); }
+
+  /* ---- accroche ---- */
+  .accroche { padding: 72px 0 56px; }
+  .etiquette {
+    font: 600 13px var(--mono); color: var(--accent); letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em;
+    margin: 14px 0 22px; max-width: 14ch;
+  }
+  h1 span { color: var(--accent); }
+  .intro { font-size: 19px; color: var(--encre-douce); max-width: 56ch; margin: 0 0 32px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bouton {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+    border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 15px;
+    border: 1.5px solid var(--filet); transition: border-color .15s, background .15s;
+  }
+  .bouton:hover { border-color: var(--accent); }
+  .bouton.plein { background: var(--accent); color: var(--fond); border-color: var(--accent); }
+  .bouton.plein:hover { filter: brightness(1.08); }
+
+  /* ---- terminal ---- */
+  .terminal {
+    margin-top: 56px; background: var(--fond-2); border: 1px solid var(--filet);
+    border-radius: 14px; overflow: hidden; font: 14px/1.7 var(--mono);
+  }
+  .terminal .titre {
+    display: flex; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--filet);
+  }
+  .terminal .titre b { width: 11px; height: 11px; border-radius: 50%; background: var(--filet); }
+  .terminal pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: var(--encre-douce); }
+  .terminal .invite { color: var(--accent); }
+  .terminal .ok { color: var(--accent); }
+  .terminal .val { color: var(--encre); }
+
+  /* ---- sections ---- */
+  section { padding: 56px 0; border-top: 1px solid var(--filet); }
+  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 8px 0 28px; }
+
+  .projets { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .projet {
+    background: var(--carte); border: 1px solid var(--filet); border-radius: 14px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .projet:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .projet .tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .projet h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .projet p { margin: 0; color: var(--encre-douce); font-size: 15px; flex: 1; }
+  .badge-prod {
+    font: 600 11px var(--mono); color: var(--accent); border: 1px solid currentColor;
+    border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge-prod::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags span {
+    font: 12px var(--mono); color: var(--encre-douce); background: var(--fond-2);
+    border: 1px solid var(--filet); border-radius: 6px; padding: 2px 8px;
+  }
+
+  .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .colonnes h3 { font: 600 13px var(--mono); color: var(--accent-2); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 12px; }
+  .colonnes ul { list-style: none; margin: 0; padding: 0; }
+  .colonnes li { padding: 6px 0; border-bottom: 1px dashed var(--filet); color: var(--encre-douce); }
+  .colonnes li b { color: var(--encre); font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--filet); padding: 32px 0 48px; color: var(--encre-douce);
+    font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer a { color: var(--encre-douce); }
+
+  @media (max-width: 600px) {
+    nav a:not(:last-child) { display: none; }
+    .accroche { padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="barre">
+    <a class="logo" href="/"><i>T</i>tangzer</a>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com/Tangzer5635" rel="me">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="accroche">
+      <div class="etiquette">Développeur · BTS SIO SLAM</div>
+      <h1>Je construis des applis <span>qui tournent pour de vrai.</span></h1>
+      <p class="intro">
+        Java et Spring Boot côté serveur, React et TypeScript côté client.
+        J'aime les projets qu'on utilise vraiment : une appli de budget branchée
+        sur ma banque, un lecteur vidéo auto-hébergé, une messagerie temps réel.
+      </p>
+      <div class="boutons">
+        <a class="bouton plein" href="#projets">Voir les projets</a>
+        <a class="bouton" href="https://github.com/Tangzer5635">GitHub →</a>
+      </div>
+
+      <div class="terminal" aria-label="Infrastructure de tangzersite.com">
+        <div class="titre"><b></b><b></b><b></b></div>
+<pre><span class="invite">tangzer@vps:~$</span> docker ps --format "{{.Names}}"
+<span class="val">tlprice   smv-player   caddy   uptime-kuma   dozzle</span>
+<span class="invite">tangzer@vps:~$</span> cat /etc/infra
+HTTPS ........ <span class="val">Caddy + Let's Encrypt, derrière Cloudflare</span>
+Déploiement .. <span class="val">git push → en ligne en 2 minutes</span>
+Sauvegardes .. <span class="val">chaque nuit, copiées hors du serveur</span>
+Supervision .. <span class="val">Uptime Kuma, alertes sur téléphone</span>
+<span class="invite">tangzer@vps:~$</span> <span class="ok">█</span></pre>
+      </div>
+    </div>
+
+    <section id="projets">
+      <div class="etiquette">Projets</div>
+      <h2>Ce que j'ai construit</h2>
+      <div class="projets">
+
+        <a class="projet" href="https://github.com/Tangzer5635/tlprice">
+          <div class="tete"><h3>tlprice</h3><span class="badge-prod">en production</span></div>
+          <p>Le vrai solde disponible : solde bancaire, prélèvements à venir et transactions pas encore débitées. Synchro bancaire DSP2, détection automatique des abonnements, notifications iPhone.</p>
+          <div class="tags"><span>Spring Boot 3</span><span>Java 21</span><span>React</span><span>PostgreSQL</span><span>Enable Banking</span></div>
+        </a>
+
+        <a class="projet" href="https://github.com/Tangzer5635/smv-player">
+          <div class="tete"><h3>SMV Player</h3><span class="badge-prod">en production</span></div>
+          <p>Lecteur IPTV auto-hébergé (Stalker, M3U, Xtream) avec transcodage HLS à la volée. Une appli web installable sur iPhone, accessible en HTTPS depuis n'importe où.</p>
+          <div class="tags"><span>Node.js</span><span>ffmpeg</span><span>HLS</span><span>PWA</span><span>Docker</span></div>
+        </a>
+
+        <a class="projet" href="https://github.com/Tangzer5635/Tangzer-Chat">
+          <div class="tete"><h3>Préau</h3></div>
+          <p>Messagerie instantanée : serveurs, salons, messages privés et appels. Interface accessible (contrastes WCAG AA, navigation au clavier).</p>
+          <div class="tags"><span>Spring Security</span><span>JWT</span><span>STOMP / WebSocket</span><span>React + TS</span></div>
+        </a>
+
+        <a class="projet" href="https://github.com/Tangzer5635/Game_Arena">
+          <div class="tete"><h3>Game Arena</h3></div>
+          <p>Quiz multijoueur en temps réel : on crée ses quiz, on ouvre ou rejoint un salon, puis on joue à plusieurs en direct.</p>
+          <div class="tags"><span>Spring Boot</span><span>WebSocket</span><span>JWT</span></div>
+        </a>
+
+        <a class="projet" href="https://github.com/Tangzer5635/F1_Back_Cloud_Perso">
+          <div class="tete"><h3>Grille F1 2026</h3></div>
+          <p>Gestion des pilotes et des écuries du championnat de Formule 1 2026 : API REST sécurisée côté serveur, interface React côté client.</p>
+          <div class="tags"><span>API REST</span><span>JWT</span><span>React</span></div>
+        </a>
+
+        <a class="projet" href="https://github.com/Tangzer5635/rl_arenas">
+          <div class="tete"><h3>RL Arenas</h3></div>
+          <p>API REST pour gérer une ligue amateur de Rocket League — joueurs, équipes, matchs — en architecture en couches.</p>
+          <div class="tags"><span>Spring Boot</span><span>Spring Security</span><span>JPA</span></div>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="etiquette">Stack</div>
+      <h2>Avec quoi je travaille</h2>
+      <div class="colonnes">
+        <div>
+          <h3>Back-end</h3>
+          <ul>
+            <li><b>Java 21</b> · Spring Boot</li>
+            <li><b>Spring Security</b> · JWT</li>
+            <li><b>JPA</b> · PostgreSQL · MySQL</li>
+            <li><b>Node.js</b></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Front-end</h3>
+          <ul>
+            <li><b>React</b> · TypeScript</li>
+            <li><b>Vite</b></li>
+            <li><b>PWA</b> · Web Push</li>
+            <li><b>WebSocket</b> · STOMP</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Infra</h3>
+          <ul>
+            <li><b>Docker</b> · Compose</li>
+            <li><b>Linux</b> · VPS Ubuntu</li>
+            <li><b>Caddy</b> · Cloudflare</li>
+            <li><b>Git</b> · GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Tangzer · hébergé sur mon propre serveur</span>
+    <a href="https://github.com/Tangzer5635">github.com/Tangzer5635</a>
+  </footer>
+</div>
+</body>
+</html>
