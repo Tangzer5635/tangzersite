@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tangzer — développeur Java &amp; web</title>
-<meta name="description" content="Tangzer, développeur Java / Spring Boot et React. Applications auto-hébergées, API REST, temps réel.">
+<title>Tanguy Le Buhe (Tangzer) — développeur Java &amp; web</title>
+<meta name="description" content="Tanguy Le Buhe (Tangzer), développeur Java / Spring Boot et React. Applications auto-hébergées, API REST, temps réel.">
 <meta name="theme-color" content="#0f1513">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tangzersite.com/">
-<meta property="og:title" content="Tangzer — développeur Java &amp; web">
+<meta property="og:title" content="Tanguy Le Buhe — développeur Java &amp; web">
 <meta property="og:description" content="Java / Spring Boot et React. Des applis auto-hébergées qui tournent pour de vrai.">
 <meta property="og:locale" content="fr_FR">
 <link rel="canonical" href="https://tangzersite.com/">
@@ -106,9 +106,16 @@
   .projet {
     background: var(--carte); border: 1px solid var(--filet); border-radius: 14px;
     padding: 22px; display: flex; flex-direction: column; gap: 10px;
-    text-decoration: none; transition: border-color .15s, transform .15s;
+    transition: border-color .15s;
   }
-  .projet:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .projet:hover { border-color: var(--accent); }
+  .liens {
+    display: flex; gap: 18px; align-items: center; margin-top: 6px; padding-top: 12px;
+    border-top: 1px solid var(--filet); font-size: 14px;
+  }
+  .liens a { color: var(--encre-douce); text-decoration: none; }
+  .liens a:hover { color: var(--encre); text-decoration: underline; }
+  .liens a.lien-principal { color: var(--accent); font-weight: 600; }
   .projet .tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .projet h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
   .projet p { margin: 0; color: var(--encre-douce); font-size: 15px; flex: 1; }
@@ -158,12 +165,13 @@
       <a href="#projets">Projets</a>
       <a href="#stack">Stack</a>
       <a href="https://github.com/Tangzer5635" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/tanguy-le-buh%C3%A9" rel="me">LinkedIn</a>
     </nav>
   </header>
 
   <main>
     <div class="accroche">
-      <div class="etiquette">Développeur · BTS SIO SLAM</div>
+      <div class="etiquette">Tanguy Le Buhe · Développeur · BTS SIO SLAM</div>
       <h1>Je construis des applis <span>qui tournent pour de vrai.</span></h1>
       <p class="intro">
         Java et Spring Boot côté serveur, React et TypeScript côté client.
@@ -172,13 +180,14 @@
       </p>
       <div class="boutons">
         <a class="bouton plein" href="#projets">Voir les projets</a>
+        <a class="bouton" href="https://www.linkedin.com/in/tanguy-le-buh%C3%A9">LinkedIn →</a>
         <a class="bouton" href="https://github.com/Tangzer5635">GitHub →</a>
       </div>
 
       <div class="terminal" aria-label="Infrastructure de tangzersite.com">
         <div class="titre"><b></b><b></b><b></b></div>
 <pre><span class="invite">tangzer@vps:~$</span> docker ps --format "{{.Names}}"
-<span class="val">tlprice   smv-player   caddy   uptime-kuma   dozzle</span>
+<span class="val">preau   game-arena   tlprice   smv-player   caddy   uptime-kuma</span>
 <span class="invite">tangzer@vps:~$</span> cat /etc/infra
 HTTPS ........ <span class="val">Caddy + Let's Encrypt, derrière Cloudflare</span>
 Déploiement .. <span class="val">git push → en ligne en 2 minutes</span>
@@ -193,41 +202,30 @@ Supervision .. <span class="val">Uptime Kuma, alertes sur téléphone</span>
       <h2>Ce que j'ai construit</h2>
       <div class="projets">
 
-        <a class="projet" href="https://github.com/Tangzer5635/tlprice">
+        <article class="projet">
+          <div class="tete"><h3>Préau</h3><span class="badge-prod">en ligne</span></div>
+          <p>Messagerie instantanée : serveurs, salons, messages privés et appels. Interface accessible (contrastes WCAG AA, navigation au clavier).</p>
+          <div class="tags"><span>Spring Security</span><span>JWT</span><span>STOMP / WebSocket</span><span>React + TS</span></div>
+          <div class="liens"><a class="lien-principal" href="https://preau.tangzersite.com">Essayer en ligne →</a><a href="https://github.com/Tangzer5635/Tangzer-Chat">Code source</a></div>
+        </article>
+        <article class="projet">
+          <div class="tete"><h3>Game Arena</h3><span class="badge-prod">en ligne</span></div>
+          <p>Quiz multijoueur en temps réel : on crée ses quiz, on ouvre ou rejoint un salon, puis on joue à plusieurs en direct.</p>
+          <div class="tags"><span>Spring Boot</span><span>WebSocket</span><span>JWT</span><span>React</span></div>
+          <div class="liens"><a class="lien-principal" href="https://arena.tangzersite.com">Essayer en ligne →</a><a href="https://github.com/Tangzer5635/Game_Arena">Code source</a></div>
+        </article>
+        <article class="projet">
           <div class="tete"><h3>tlprice</h3><span class="badge-prod">en production</span></div>
           <p>Le vrai solde disponible : solde bancaire, prélèvements à venir et transactions pas encore débitées. Synchro bancaire DSP2, détection automatique des abonnements, notifications iPhone.</p>
           <div class="tags"><span>Spring Boot 3</span><span>Java 21</span><span>React</span><span>PostgreSQL</span><span>Enable Banking</span></div>
-        </a>
-
-        <a class="projet" href="https://github.com/Tangzer5635/smv-player">
+          <div class="liens"><a href="https://github.com/Tangzer5635/tlprice">Code source</a></div>
+        </article>
+        <article class="projet">
           <div class="tete"><h3>SMV Player</h3><span class="badge-prod">en production</span></div>
           <p>Lecteur IPTV auto-hébergé (Stalker, M3U, Xtream) avec transcodage HLS à la volée. Une appli web installable sur iPhone, accessible en HTTPS depuis n'importe où.</p>
           <div class="tags"><span>Node.js</span><span>ffmpeg</span><span>HLS</span><span>PWA</span><span>Docker</span></div>
-        </a>
-
-        <a class="projet" href="https://github.com/Tangzer5635/Tangzer-Chat">
-          <div class="tete"><h3>Préau</h3></div>
-          <p>Messagerie instantanée : serveurs, salons, messages privés et appels. Interface accessible (contrastes WCAG AA, navigation au clavier).</p>
-          <div class="tags"><span>Spring Security</span><span>JWT</span><span>STOMP / WebSocket</span><span>React + TS</span></div>
-        </a>
-
-        <a class="projet" href="https://github.com/Tangzer5635/Game_Arena">
-          <div class="tete"><h3>Game Arena</h3></div>
-          <p>Quiz multijoueur en temps réel : on crée ses quiz, on ouvre ou rejoint un salon, puis on joue à plusieurs en direct.</p>
-          <div class="tags"><span>Spring Boot</span><span>WebSocket</span><span>JWT</span></div>
-        </a>
-
-        <a class="projet" href="https://github.com/Tangzer5635/F1_Back_Cloud_Perso">
-          <div class="tete"><h3>Grille F1 2026</h3></div>
-          <p>Gestion des pilotes et des écuries du championnat de Formule 1 2026 : API REST sécurisée côté serveur, interface React côté client.</p>
-          <div class="tags"><span>API REST</span><span>JWT</span><span>React</span></div>
-        </a>
-
-        <a class="projet" href="https://github.com/Tangzer5635/rl_arenas">
-          <div class="tete"><h3>RL Arenas</h3></div>
-          <p>API REST pour gérer une ligue amateur de Rocket League — joueurs, équipes, matchs — en architecture en couches.</p>
-          <div class="tags"><span>Spring Boot</span><span>Spring Security</span><span>JPA</span></div>
-        </a>
+          <div class="liens"><a href="https://github.com/Tangzer5635/smv-player">Code source</a></div>
+        </article>
 
       </div>
     </section>
@@ -268,8 +266,8 @@ Supervision .. <span class="val">Uptime Kuma, alertes sur téléphone</span>
   </main>
 
   <footer>
-    <span>© 2026 Tangzer · hébergé sur mon propre serveur</span>
-    <a href="https://github.com/Tangzer5635">github.com/Tangzer5635</a>
+    <span>© 2026 Tanguy Le Buhe (Tangzer) · hébergé sur mon propre serveur</span>
+    <span class="pied-liens"><a href="https://www.linkedin.com/in/tanguy-le-buh%C3%A9">LinkedIn</a> · <a href="https://github.com/Tangzer5635">GitHub</a></span>
   </footer>
 </div>
 </body>
